@@ -1,0 +1,603 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+
+  background:
+      radial-gradient(
+          circle at top,
+          #290405 0%,
+          #0c0c0c 32%,
+          #070707 100%
+      );
+
+  color: #f4f4f4;
+
+  font-family: "Inter", sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: "Inter", sans-serif;
+}
+
+.app,
+.container {
+  width: 92%;
+  max-width: 1250px;
+
+  margin: 0 auto;
+  padding: 20px 0 35px;
+}
+
+
+.header {
+  min-height: 75px;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+
+  padding: 0 28px;
+
+  background: rgba(15, 15, 15, 0.96);
+
+  border: 1px solid #242424;
+  border-radius: 12px;
+}
+
+.logo {
+  color: #e1121d;
+
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 36px;
+  letter-spacing: 2px;
+}
+
+.blog-name {
+  margin: 0;
+
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 7px;
+
+  text-transform: uppercase;
+}
+
+.menu {
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 28px;
+}
+
+.menu a {
+  position: relative;
+
+  padding: 27px 0;
+
+  color: #dedede;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition: color 0.25s;
+}
+
+.menu a:hover {
+  color: #e1121d;
+}
+
+.menu a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: 18px;
+
+  width: 0;
+  height: 2px;
+
+  background: #e1121d;
+
+  transition: width 0.25s;
+}
+
+.menu a:hover::after {
+  width: 100%;
+}
+
+
+.banner {
+  min-height: 420px;
+
+  margin-top: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  padding: 55px;
+
+  background:
+      linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.25) 0%,
+          rgba(0, 0, 0, 0.35) 45%,
+          rgba(0, 0, 0, 0.82) 100%
+      ),
+      url("/weeknd-banner.jpg");
+
+  background-size: cover;
+  background-position: center;
+
+  border: 1px solid #292929;
+  border-radius: 12px;
+}
+
+.banner-text {
+  max-width: 520px;
+  text-align: right;
+}
+
+.banner-text h2 {
+  margin: 0;
+
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(60px, 8vw, 105px);
+  font-weight: 400;
+
+  letter-spacing: 6px;
+  line-height: 0.9;
+
+  text-transform: uppercase;
+}
+
+.banner-text h2::after {
+  content: "";
+
+  display: block;
+
+  width: 65px;
+  height: 3px;
+
+  margin-top: 25px;
+  margin-left: auto;
+
+  background: #e1121d;
+}
+
+.banner-text p {
+  margin-top: 25px;
+
+  color: #c6c6c6;
+
+  font-size: 16px;
+  font-weight: 500;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+
+.main-content,
+.content {
+  display: grid;
+
+  grid-template-columns:
+      minmax(0, 2.2fr)
+      minmax(300px, 0.9fr);
+
+  gap: 18px;
+
+  margin-top: 18px;
+}
+
+
+.albums-section,
+.news-section {
+  padding: 25px;
+
+  background:
+      linear-gradient(
+          180deg,
+          #121212,
+          #0a0a0a
+      );
+
+  border: 1px solid #272727;
+  border-radius: 12px;
+}
+
+.section-title {
+  margin: 0;
+
+  color: #e1121d;
+
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+
+  letter-spacing: 3px;
+}
+
+.title-line {
+  width: 42px;
+  height: 2px;
+
+  margin: 8px 0 20px;
+
+  background: #e1121d;
+}
+
+
+.albums-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.album-card {
+  display: grid;
+
+  grid-template-columns:
+      145px
+      minmax(0, 1fr)
+      auto;
+
+  gap: 22px;
+
+  align-items: center;
+
+  min-height: 145px;
+
+  padding-right: 22px;
+
+  background:
+      linear-gradient(
+          100deg,
+          #181818,
+          #101010
+      );
+
+  border: 1px solid #292929;
+  border-radius: 10px;
+
+  overflow: hidden;
+
+  transition:
+      transform 0.25s,
+      border-color 0.25s,
+      background 0.25s;
+}
+
+.album-card:hover {
+  transform: translateY(-2px);
+
+  border-color: #661319;
+
+  background:
+      linear-gradient(
+          100deg,
+          #1c1717,
+          #101010
+      );
+}
+
+
+
+.album-image {
+  width: 145px;
+
+  aspect-ratio: 1 / 1;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center;
+
+  flex-shrink: 0;
+}
+
+.album-info {
+  min-width: 0;
+}
+
+.album-info h3 {
+  margin: 0;
+
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+
+  letter-spacing: 1.5px;
+}
+
+.album-line {
+  width: 28px;
+  height: 2px;
+
+  margin: 12px 0;
+
+  background: #a80d16;
+}
+
+.album-info p {
+  margin: 0;
+
+  color: #aaa;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.read-more {
+  padding: 10px 18px;
+
+  background: transparent;
+
+  border: 1px solid #d8121c;
+  border-radius: 5px;
+
+  color: #e1121d;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition:
+      background 0.25s,
+      color 0.25s;
+}
+
+.read-more:hover {
+  background: #d8121c;
+  color: #fff;
+}
+
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.news-card {
+  display: grid;
+
+  grid-template-columns:
+      100px
+      minmax(0, 1fr);
+
+  gap: 15px;
+
+  align-items: center;
+
+  padding: 10px;
+
+  background: #151515;
+
+  border: 1px solid #292929;
+  border-radius: 10px;
+
+  transition:
+      transform 0.25s,
+      border-color 0.25s;
+}
+
+.news-card:hover {
+  transform: translateY(-2px);
+
+  border-color: #5e1116;
+}
+
+
+
+.news-image {
+  width: 100px;
+
+  aspect-ratio: 1 / 1;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 7px;
+}
+
+.news-card h3 {
+  margin: 0 0 8px;
+
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+
+  letter-spacing: 1px;
+}
+
+.news-card p {
+  margin: 0;
+
+  color: #999;
+
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.xo-banner {
+  height: 120px;
+
+  margin-top: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+      radial-gradient(
+          circle,
+          #3b0508 0%,
+          #150304 55%,
+          #080808 100%
+      );
+
+  border: 1px solid #531016;
+  border-radius: 10px;
+
+  color: #e1121d;
+
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 58px;
+
+  letter-spacing: 4px;
+}
+
+
+
+@media (max-width: 950px) {
+
+  .header {
+      grid-template-columns: 1fr;
+
+      gap: 12px;
+
+      padding: 20px;
+
+      text-align: center;
+  }
+
+  .menu {
+      justify-content: center;
+  }
+
+  .menu a {
+      padding: 10px 0;
+  }
+
+  .menu a::after {
+      bottom: 2px;
+  }
+
+  .main-content,
+  .content {
+      grid-template-columns: 1fr;
+  }
+
+  .banner {
+      min-height: 370px;
+
+      padding: 40px;
+  }
+}
+
+
+@media (max-width: 650px) {
+
+  .app,
+  .container {
+      width: 95%;
+  }
+
+  .blog-name {
+      font-size: 24px;
+      letter-spacing: 5px;
+  }
+
+  .banner {
+      min-height: 330px;
+
+      padding: 25px;
+
+      background-position: 60% center;
+  }
+
+  .banner-text h2 {
+      font-size: 55px;
+  }
+
+  .album-card {
+      grid-template-columns:
+          110px
+          minmax(0, 1fr);
+
+      gap: 15px;
+
+      min-height: 110px;
+
+      padding-right: 15px;
+  }
+
+  .album-image {
+      width: 110px;
+
+      aspect-ratio: 1 / 1;
+  }
+
+  .read-more {
+      display: none;
+  }
+
+  .album-info h3 {
+      font-size: 22px;
+  }
+}
+
+
+@media (max-width: 450px) {
+
+  .menu {
+      gap: 18px;
+  }
+
+  .albums-section,
+  .news-section {
+      padding: 18px;
+  }
+
+  .album-card {
+      grid-template-columns: 1fr;
+
+      padding: 0 0 20px;
+  }
+
+  .album-image {
+      width: 100%;
+
+      aspect-ratio: 1 / 1;
+  }
+
+  .album-info {
+      padding: 0 18px;
+  }
+
+  .news-card {
+      grid-template-columns:
+          85px
+          minmax(0, 1fr);
+  }
+
+  .news-image {
+      width: 85px;
+
+      aspect-ratio: 1 / 1;
+  }
+}
